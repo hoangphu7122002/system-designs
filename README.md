@@ -30,6 +30,6 @@ Generalized diagrams of LLM services I run in production (no internal names, num
 
 ![Tracing and monitoring](llm-production/observability-architecture.png)
 
-**Evaluation:** golden sets replayed from production, LLM-as-judge, run gates, ship or roll back.
+**Evaluation:** golden sets replayed from production, LLM-as-judge, run gates, scorecards built with dbt, ship or roll back.
 
 ![Evaluation](llm-production/eval-architecture.png)
