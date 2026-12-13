@@ -30,6 +30,6 @@ Generalized diagrams of LLM services I run in production (no internal names, num
 
 ![Tracing and monitoring](llm-production/observability-architecture.png)
 
-**Evaluation:** one framework for five AI products (review replies, summarizer, two analytics agents, AI dashboards next): golden sets, a question bank with live-SQL oracles and sampled live traffic; LLM judges audited with Cohen's kappa; scorecards built with dbt decide ship or roll back.
+**Evaluation:** one framework, two ways to grade. Single-turn replies and summaries are replayed from production and scored by LLM rubric judges; agents run each question up to k times with real tools and are graded by oracles against live SQL (pass^k). Weekly monitoring scores sampled live traffic. Judges are audited with Cohen's kappa. dbt scorecards feed a score dashboard and a ship-or-roll-back gate, and an optimization loop re-runs evals to find the cheapest model or prompt that still passes.
 
 ![Evaluation](llm-production/eval-architecture.png)
