@@ -30,6 +30,6 @@ Generalized diagrams of LLM services I run in production (no internal names, num
 
 ![Tracing and monitoring](llm-production/observability-architecture.png)
 
-**Evaluation:** golden sets replayed from production, LLM-as-judge, run gates, scorecards built with dbt, ship or roll back.
+**Evaluation:** one framework for five AI products (review replies, summarizer, two analytics agents, AI dashboards next): golden sets, a question bank with live-SQL oracles and sampled live traffic; LLM judges audited with Cohen's kappa; scorecards built with dbt decide ship or roll back.
 
 ![Evaluation](llm-production/eval-architecture.png)
