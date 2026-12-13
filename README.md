@@ -14,6 +14,12 @@ SvelteKit on EC2 (Docker Compose), semantic search with OpenAI embeddings and pg
 
 ![Landingly architecture](landingly/landingly-architecture.png)
 
+## CallBot — Vietnamese AI voice agent for phone calls
+
+![CallBot architecture](callbot/callbot-architecture.png)
+
+Phone calls land on FreeSWITCH. A listener queues each call on RabbitMQ when a worker is free, or parks it in Redis with hold music until a pusher frees it. Workers run on Docker Swarm, one call each: voice detection, ASR, LLM, text normalization for speech, then in-house TTS, played back over ESL until hang-up. Every stage logs its latency to Postgres; Prometheus, Grafana and Alertmanager watch the fleet. Offline, recorded and labelled audio trains the TTS voices and benchmarks ASR options.
+
 ## Production LLM services — generic view
 
 Generalized diagrams of LLM services I run in production (no internal names, numbers or schemas).
