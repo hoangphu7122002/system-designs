@@ -28,4 +28,5 @@ Generalized diagrams of LLM services I run in production (no internal names, num
 
 **Observability and evaluation:** traces and logs land in Delta, an hourly job prices every call and feeds dashboards and alerts. Offline evals replay production cases, score them with LLM-as-judge and gate releases.
 
-![Observability and evaluation](llm-production/observability-eval-architecture.png)
+![Observability and evaluation](llm-production/observability-architecture.png)
+- [LLM evaluation](llm-production/eval-architecture.png): golden sets from production traffic, LLM-as-judge, run gates, ship or roll back.
