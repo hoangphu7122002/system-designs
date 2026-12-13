@@ -30,6 +30,6 @@ Generalized diagrams of LLM services I run in production (no internal names, num
 
 ![Tracing and monitoring](llm-production/observability-architecture.png)
 
-**Evaluation:** one framework, two ways to grade. Single-turn replies and summaries are replayed from production and scored by LLM rubric judges; agents run each question up to k times with real tools and are graded by oracles against live SQL (pass^k). Weekly monitoring scores sampled live traffic. Judges are audited with Cohen's kappa. dbt scorecards feed a score dashboard and a ship-or-roll-back gate, and an optimization loop re-runs evals to find the cheapest model or prompt that still passes.
+**Evaluation:** one framework, two ways to grade. Single-turn replies and summaries are replayed from production and scored by LLM rubric judges; agents run each question up to k times with real tools and are graded by oracles against live SQL (pass^k). Weekly monitoring scores sampled live traffic with a judge job per service. Judges are audited with Cohen's kappa. dbt scorecards feed a score dashboard and a ship-or-roll-back gate, and an optimization loop re-runs evals to find the cheapest model or prompt that still passes.
 
 ![Evaluation](llm-production/eval-architecture.png)
