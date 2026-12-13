@@ -26,7 +26,10 @@ Generalized diagrams of LLM services I run in production (no internal names, num
 
 ![LLM platform](llm-production/llm-platform-architecture.png)
 
-**Observability and evaluation:** traces and logs land in Delta, an hourly job prices every call and feeds dashboards and alerts. Offline evals replay production cases, score them with LLM-as-judge and gate releases.
+**Tracing and monitoring, two flows:** first a self-hosted Langfuse on EC2 (Postgres, ClickHouse, Redis) with an hourly export to Delta; now OTLP spans written straight into a Unity Catalog table. An hourly job prices every call and feeds dashboards and alerts.
 
-![Observability and evaluation](llm-production/observability-architecture.png)
-- [LLM evaluation](llm-production/eval-architecture.png): golden sets from production traffic, LLM-as-judge, run gates, ship or roll back.
+![Tracing and monitoring](llm-production/observability-architecture.png)
+
+**Evaluation:** golden sets replayed from production, LLM-as-judge, run gates, ship or roll back.
+
+![Evaluation](llm-production/eval-architecture.png)
