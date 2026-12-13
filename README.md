@@ -13,3 +13,19 @@ Serverless web platform for a meditation community: React apps on CloudFront + S
 SvelteKit on EC2 (Docker Compose), semantic search with OpenAI embeddings and pgvector on Supabase, images through Cloudinary, offline Python pipelines that crawl, label and embed landing-page sections.
 
 ![Landingly architecture](landingly/landingly-architecture.png)
+
+## Production LLM services — generic view
+
+Generalized diagrams of LLM services I run in production (no internal names, numbers or schemas).
+
+**Review-reply agent:** a LangChain + LangGraph state machine on serverless containers. Router, parallel matcher and context prefetch, loyalty incentive from a prefetched profile, generation with a cached prompt prefix, deterministic rule checks, a bounded repair loop and one fallback model.
+
+![Review-reply agent](llm-production/reply-agent-architecture.png)
+
+**LLM platform:** a shared Python/TypeScript SDK for gateway calls, an AI Gateway with per-service access and budgets, direct fallback when the gateway is down, and one CI/CD template from staging to prod in two regions with one-step rollback.
+
+![LLM platform](llm-production/llm-platform-architecture.png)
+
+**Observability and evaluation:** traces and logs land in Delta, an hourly job prices every call and feeds dashboards and alerts. Offline evals replay production cases, score them with LLM-as-judge and gate releases.
+
+![Observability and evaluation](llm-production/observability-eval-architecture.png)
